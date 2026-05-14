@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohan Portfolio</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+.navbar{
+    background:rgba(15,23,42,0.92);
+    backdrop-filter:blur(12px);
+    padding:12px 0;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.navbar-brand{
+    color:#38bdf8 !important;
+    font-size:1.5rem;
+    font-weight:700;
+}
+
+.nav-link{
+    color:#e2e8f0 !important;
+    margin-left:10px;
+    transition:0.3s;
+}
+
+.nav-link:hover{
+    color:#38bdf8 !important;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    background:linear-gradient(135deg,#0f172a,#172554,#0f172a);
+    padding:120px 0 80px;
+}
+
+.glow{
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:#38bdf8;
+    filter:blur(140px);
+    opacity:0.18;
+    border-radius:50%;
+    top:30px;
+    right:20px;
+}
+
+.hero h1{
+    font-size:clamp(2.3rem,6vw,4.5rem);
+    font-weight:800;
+    line-height:1.2;
+}
+
+.hero span{
+    color:#38bdf8;
+}
+
+.hero p{
+    color:#cbd5e1;
+    font-size:1.05rem;
+    line-height:1.8;
+    max-width:600px;
+}
+
+.profile-img{
+    width:100%;
+    max-width:340px;
+    border-radius:28px;
+    box-shadow:0 0 40px rgba(56,189,248,0.35);
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-12px);}
+    100%{transform:translateY(0px);}
+}
+
+.btn-area{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:30px;
+}
+
+.btn-custom{
+    padding:12px 24px;
+    border-radius:40px;
+    font-weight:600;
+    border:none;
+    min-width:170px;
+    text-align:center;
+    transition:0.3s ease;
+}
+
+.btn-custom:hover{
+    transform:translateY(-4px);
+}
+
+.section{
+    padding:90px 0;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.4rem;
+    margin-bottom:50px;
+    color:#38bdf8;
+    font-weight:700;
+}
+
+.card-custom{
+    background:#1e293b;
+    border-radius:24px;
+    padding:28px;
+    height:100%;
+    border:1px solid rgba(255,255,255,0.06);
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+    transition:0.35s;
+}
+
+.card-custom:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(56,189,248,0.18);
+}
+
+.card-custom ul{
+    padding-left:18px;
+}
+
+.skill-box{
+    background:#1e293b;
+    padding:18px;
+    border-radius:18px;
+    text-align:center;
+    font-weight:600;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.skill-box:hover{
+    background:#38bdf8;
+    color:#0f172a;
+    transform:translateY(-6px);
+}
+
+footer{
+    background:#020617;
+    padding:50px 0;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.social{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.social a{
+    color:white;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:#1e293b;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    font-size:1.3rem;
+    transition:0.3s;
+}
+
+.social a:hover{
+    background:#38bdf8;
+    color:#0f172a;
+    transform:translateY(-5px);
+}
+
+.fade-up{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:991px){
+    .hero{
+        text-align:center;
+    }
+
+    .btn-area{
+        justify-content:center;
+    }
+
+    .profile-img{
+        margin-top:40px;
+    }
+}
+
+@media(max-width:576px){
+    .section{
+        padding:70px 0;
+    }
+
+    .card-custom{
+        padding:22px;
+    }
+
+    .btn-custom{
+        width:100%;
+        min-width:unset;
+    }
+
+    .hero p{
+        font-size:0.98rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#">Rohan Portfolio</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+<li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="glow"></div>
+
+<div class="container">
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6 fade-up">
+<h1>Welcome to <span>Rohan's Portfolio</span></h1>
+
+<p class="mt-4">
+Software Test Engineer with experience in Manual Testing, AI Evaluation,
+Prompt Engineering, and QA Testing for Web & Mobile Applications.
+</p>
+
+<div class="btn-area">
+<a href="Rohan_Yadav_Resume.pdf" download class="btn btn-info btn-custom">
+<i class="fa-solid fa-download"></i> Download Resume
+</a>
+
+<a href="https://github.com/Rohan2003Yad" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-custom">
+<i class="fa-brands fa-github"></i> GitHub
+</a>
+
+<a href="https://www.linkedin.com/in/rohan-yadav-778218340" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-custom">
+<i class="fa-brands fa-linkedin"></i> LinkedIn
+</a>
+</div>
+</div>
+
+<div class="col-lg-6 text-center fade-up">
+<img src="rohan.jpg" class="img-fluid profile-img" alt="Rohan Yadav">
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="container">
+<h2 class="section-title">About Me</h2>
+
+<div class="card-custom">
+<p>
+BCA graduate with hands-on experience in Software Testing and QA.
+Experienced in web & mobile application testing, bug tracking using Jira,
+AI model evaluation, prompt engineering, and Python code review.
+</p>
+
+<p class="mt-3">
+I enjoy learning modern technologies and continuously improving my skills
+in software quality assurance and AI-related domains.
+</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="experience">
+<div class="container">
+<h2 class="section-title">Experience</h2>
+
+<div class="row g-4">
+
+<div class="col-md-6">
+<div class="card-custom">
+<h3>Software Test Engineer</h3>
+<h5 class="text-info">Testers Hub | Jul 2025 - Present</h5>
+
+<ul class="mt-3">
+<li>Manual Testing for Web & Mobile Apps</li>
+<li>Cross-browser validation testing</li>
+<li>Bug tracking using Jira</li>
+<li>Created Test Cases & Reports</li>
+</ul>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card-custom">
+<h3>AI Tutor & Prompt Engineer</h3>
+<h5 class="text-info">Outlier AI | Oct 2024 - Apr 2025</h5>
+
+<ul class="mt-3">
+<li>Generated prompts for AI training</li>
+<li>Reviewed Python code structure</li>
+<li>AI Evaluation & Automation support</li>
+</ul>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section" id="skills">
+<div class="container">
+<h2 class="section-title">Skills</h2>
+
+<div class="row g-4">
+
+<div class="col-6 col-md-3"><div class="skill-box">Manual Testing</div></div>
+<div class="col-6 col-md-3"><div class="skill-box">Jira</div></div>
+<div class="col-6 col-md-3"><div class="skill-box">SQL & MySQL</div></div>
+<div class="col-6 col-md-3"><div class="skill-box">Prompt Engineering</div></div>
+<div class="col-6 col-md-3"><div class="skill-box">AI Evaluation</div></div>
+<div class="col-6 col-md-3"><div class="skill-box">Web Testing</div></div>
+<div class="col-6 col-md-3"><div class="skill-box">Mobile Testing</div></div>
+<div class="col-6 col-md-3"><div class="skill-box">Advanced Excel</div></div>
+
+</div>
+</div>
+</section>
+
+<section class="section" id="education">
+<div class="container">
+<h2 class="section-title">Education</h2>
+
+<div class="card-custom">
+<h4>Bachelor of Computer Application (BCA)</h4>
+<p>Savitribai Phule Pune University | 8.59 CGPA</p>
+
+<hr>
+
+<h5>HSC Commerce</h5>
+<p>Maharashtra State Board | 57.69%</p>
+
+<hr>
+
+<h5>SSC</h5>
+<p>Maharashtra State Board | 68.80%</p>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<h2 class="section-title">Certification</h2>
+
+<div class="card-custom text-center">
+<h4>Data Analysis with Python from IBM</h4>
+<p>IT Vedant Institute Pune | Sept 2024</p>
+</div>
+
+</div>
+</section>
+
+<footer id="contact">
+<div class="container">
+
+<h3>Contact Me</h3>
+
+<p class="mt-3">
+<i class="fa-solid fa-envelope"></i>
+rohan9146yadav@gmail.com
+</p>
+
+<div class="social mt-4">
+<a href="https://github.com/Rohan2003Yad" target="_blank" rel="noopener noreferrer">
+<i class="fa-brands fa-github"></i>
+</a>
+
+<a href="https://www.linkedin.com/in/rohan-yadav-778218340" target="_blank" rel="noopener noreferrer">
+<i class="fa-brands fa-linkedin"></i>
+</a>
+</div>
+
+<p class="mt-4 text-secondary">
+© 2026 Rohan Yadav Portfolio
+</p>
+
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
